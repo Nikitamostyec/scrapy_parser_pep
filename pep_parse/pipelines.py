@@ -2,7 +2,6 @@ import csv
 from pathlib import Path
 from datetime import datetime
 
-
 class PepParsePipeline:
     def open_spider(self, spider):
         self.status_counts = {}
@@ -16,7 +15,6 @@ class PepParsePipeline:
         return item
 
     def close_spider(self, spider):
-        # Сохраняем status_summary.csv
         summary_file = self.results_dir / (f'status_summary_'
                                            f'{self.timestamp}.csv')
         with open(summary_file, 'w', encoding='utf-8', newline='') as f:
