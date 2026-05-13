@@ -2,6 +2,7 @@ import csv
 from pathlib import Path
 from datetime import datetime
 
+
 class PepParsePipeline:
     def open_spider(self, spider):
         self.status_counts = {}
