@@ -36,14 +36,15 @@ class PepSpider(scrapy.Spider):
             status = response.css('dt:contains("Status") + dd::text').get()
 
         if not status:
-            status = response.css('th:contains("Status") + td abbr::text').get()
+            status = (response
+                      .css('th:contains("Status") + td abbr::text').get())
 
         if not status:
             status = response.css('th:contains("Status") + td::text').get()
 
         if status:
             status = status.strip()
-        
+
         yield PepParseItem(
             number=pep_number,
             name=name,
