@@ -27,23 +27,23 @@ class PepParsePipeline:
         if not self.status_counts:
             spider.logger.warning('No status data collected')
             return
-        
+
         timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
         results_dir = BASE_DIR / 'results'
         results_dir.mkdir(exist_ok=True)
         filename = results_dir / f'status_summary_{timestamp}.csv'
-        
+
         # Сортируем статусы
         sorted_statuses = sorted(self.status_counts.items())
         total = sum(self.status_counts.values())
-        
+
         # Записываем CSV
         with open(filename, 'w', encoding='utf-8', newline='') as f:
             writer = csv.writer(f)
             writer.writerow(['Статус', 'Количество'])
             writer.writerows(sorted_statuses)
             writer.writerow(['Total', total])
-        
+
         spider.logger.info(f'Status summary saved to {filename}')
         spider.logger.info(f'Total PEPs: {total}')
         spider.logger.info(f'Status distribution: {self.status_counts}')

@@ -8,7 +8,6 @@ NEWSPIDER_MODULE = 'pep_parse.spiders'
 
 ROBOTSTXT_OBEY = True
 
-# === СОЗДАНИЕ ПАПКИ results ОДНОЙ СТРОКОЙ ===
 os.makedirs('results', exist_ok=True)
 
 time = datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
