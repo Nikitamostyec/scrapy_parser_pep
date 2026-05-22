@@ -14,7 +14,6 @@ class PepParsePipeline:
 
     def open_spider(self, spider):
         """Инициализация при запуске паука."""
-        
         spider.logger.info('Pipeline started')
 
     def process_item(self, item, spider):
