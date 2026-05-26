@@ -1,19 +1,12 @@
-import os
-from datetime import datetime
-
-BOT_NAME = 'pep_parse'
+﻿BOT_NAME = 'pep_parse'
 
 SPIDER_MODULES = [f'{BOT_NAME}.spiders']
 NEWSPIDER_MODULE = f'{BOT_NAME}.spiders'
 
 ROBOTSTXT_OBEY = True
 
-os.makedirs('results', exist_ok=True)
-
-time = datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
-
 FEEDS = {
-    f'results/pep_%(time)s.csv': {
+    'results/pep_%(time)s.csv': {
         'format': 'csv',
         'fields': ['number', 'name', 'status'],
         'encoding': 'utf-8',
