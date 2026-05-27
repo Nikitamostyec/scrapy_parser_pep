@@ -1,20 +1,18 @@
 ﻿import csv
 from collections import defaultdict
 from datetime import datetime
-from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RESULTS_DIR = BASE_DIR / 'results'
+from constants import RESULTS_DIR
 
 
 class PepParsePipeline:
     def __init__(self):
         RESULTS_DIR.mkdir(exist_ok=True)
-        self.status_counts = defaultdict(int)
 
     def open_spider(self, spider):
         """Инициализация при запуске паука."""
         spider.logger.info('Pipeline started')
+        self.status_counts = defaultdict(int)
 
     def process_item(self, item, spider):
         """Обработка каждого Item и подсчет статусов."""

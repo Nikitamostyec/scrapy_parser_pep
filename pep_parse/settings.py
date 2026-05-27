@@ -1,12 +1,14 @@
-﻿BOT_NAME = 'pep_parse'
+﻿from constants import RESULTS_DIR
+
+BOT_NAME = 'pep_parse'
 
 SPIDER_MODULES = [f'{BOT_NAME}.spiders']
-NEWSPIDER_MODULE = f'{BOT_NAME}.spiders'
+NEWSPIDER_MODULE = SPIDER_MODULES[0]
 
 ROBOTSTXT_OBEY = True
 
 FEEDS = {
-    'results/pep_%(time)s.csv': {
+    f'{RESULTS_DIR}/pep_%(time)s.csv': {
         'format': 'csv',
         'fields': ['number', 'name', 'status'],
         'encoding': 'utf-8',

@@ -24,11 +24,9 @@ class PepSpider(scrapy.Spider):
         title = response.css('h1.page-title::text').get()
 
         if title:
-            # Извлекаем номер PEP
             number_match = re.search(r'PEP\s+(\d+)', title)
             pep_number = number_match.group(1) if number_match else ''
 
-            # Извлекаем название (часть после " – ")
             if ' – ' in title:
                 name = title.split(' – ')[1].strip()
             else:
@@ -37,7 +35,6 @@ class PepSpider(scrapy.Spider):
             pep_number = ''
             name = ''
 
-        # Извлекаем статус
         status = response.css('dt:contains("Status") + dd abbr::text').get()
         if not status:
             status = response.css('dt:contains("Status") + dd::text').get()
