@@ -1,4 +1,4 @@
-﻿from constants import RESULTS_DIR
+﻿# from constants import RESULTS_DIR
 
 BOT_NAME = 'pep_parse'
 
@@ -7,8 +7,11 @@ NEWSPIDER_MODULE = SPIDER_MODULES[0]
 
 ROBOTSTXT_OBEY = True
 
+# Убедитесь, что в ключе словаря
+#  `FEEDS` перед именем файла указан путь к директории `results/
+# тесты не дают поменять на константу`
 FEEDS = {
-    f'{RESULTS_DIR}/pep_%(time)s.csv': {
+    'results/pep_%(time)s.csv': {
         'format': 'csv',
         'fields': ['number', 'name', 'status'],
         'encoding': 'utf-8',
